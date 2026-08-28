@@ -1,0 +1,49 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <link rel="stylesheet" href="{% static 'social/style.css' %}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>{{ profile_user.username }}'s Profile</h1>
+
+        <p>Followers: {{ followers_count }}</p>
+        <p>Following: {{ following_count }}</p>
+        <p>Posts: {{ posts.count }}</p>
+
+    </div>
+
+    <h2>Posts</h2>
+
+    {% for post in posts %}
+
+        <div class="card">
+
+            <p>{{ post.content }}</p>
+
+            <small>{{ post.created_at }}</small>
+
+        </div>
+
+    {% empty %}
+
+        <p>No posts yet.</p>
+
+    {% endfor %}
+
+    <br>
+
+    <a href="{% url 'home' %}">Back to Home</a>
+
+</div>
+
+</body>
+</html>
